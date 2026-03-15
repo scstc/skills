@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "created": "2026-03-15",
+  "description": "Docker Compose skill evaluation tests",
+  "test_commands": [
+    {
+      "name": "compose_version",
+      "command": "docker compose version",
+      "required": true,
+      "description": "Verify docker compose is installed"
+    }
+  ]
+}

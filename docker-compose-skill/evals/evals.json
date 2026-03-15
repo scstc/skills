@@ -1,0 +1,64 @@
+{
+  "evals": [
+    {
+      "id": "compose_up",
+      "description": "Start docker compose services",
+      "prompt": "Start my docker compose services",
+      "expected_output": "Should execute docker compose up -d"
+    },
+    {
+      "id": "compose_down",
+      "description": "Stop and remove docker compose services",
+      "prompt": "Stop all containers from docker-compose",
+      "expected_output": "Should execute docker compose down"
+    },
+    {
+      "id": "compose_logs",
+      "description": "View docker compose logs",
+      "prompt": "Show me the logs from my compose services",
+      "expected_output": "Should execute docker compose logs or docker compose logs -f"
+    },
+    {
+      "id": "compose_ps",
+      "description": "List docker compose services",
+      "prompt": "What services are running in docker compose?",
+      "expected_output": "Should execute docker compose ps"
+    },
+    {
+      "id": "compose_build",
+      "description": "Build docker compose images",
+      "prompt": "Rebuild the containers for my compose project",
+      "expected_output": "Should execute docker compose build or docker compose up --build"
+    },
+    {
+      "id": "compose_exec",
+      "description": "Execute command in service",
+      "prompt": "I need to run a command in the web container",
+      "expected_output": "Should execute docker compose exec web"
+    },
+    {
+      "id": "compose_scale",
+      "description": "Scale service to multiple replicas",
+      "prompt": "Scale the api service to 3 instances",
+      "expected_output": "Should execute docker compose up -d --scale api=3"
+    },
+    {
+      "id": "compose_config",
+      "description": "Validate compose configuration",
+      "prompt": "Validate my docker-compose.yml file",
+      "expected_output": "Should execute docker compose config"
+    },
+    {
+      "id": "compose_custom_file",
+      "description": "Use custom compose file",
+      "prompt": "Start services using docker-compose.prod.yml",
+      "expected_output": "Should execute docker compose -f docker-compose.prod.yml up -d"
+    },
+    {
+      "id": "compose_down_volumes",
+      "description": "Remove volumes when stopping",
+      "prompt": "Stop compose and delete all volumes",
+      "expected_output": "Should execute docker compose down -v"
+    }
+  ]
+}
