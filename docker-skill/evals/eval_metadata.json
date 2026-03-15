@@ -1,0 +1,184 @@
+{
+  "evals": [
+    {
+      "eval_id": 0,
+      "eval_name": "list_running_containers",
+      "prompt": "Show me all running Docker containers",
+      "assertions": [
+        {
+          "type": "command",
+          "expected": "docker ps",
+          "description": "Should execute 'docker ps' command"
+        }
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "run_nginx_with_port_mapping",
+      "prompt": "Run a new nginx container named 'web-server' in detached mode, mapping port 80 to host port 8080",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker run.*-d.*--name.*web-server.*-p.*8080:80.*nginx",
+          "description": "Should execute docker run with detached mode, name, port mapping, and nginx image"
+        }
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "pull_ubuntu_image",
+      "prompt": "Pull the latest ubuntu image",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker pull.*ubuntu",
+          "description": "Should execute docker pull for ubuntu image"
+        }
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "view_container_logs_follow",
+      "prompt": "View the logs of container 'my-app' in follow mode",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker logs.*-f.*my-app",
+          "description": "Should execute docker logs with follow flag for my-app container"
+        }
+      ]
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "stop_all_containers",
+      "prompt": "Stop all running containers",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker ps.*-q|xargs.*docker stop|docker stop.*docker ps",
+          "description": "Should execute command to stop all containers"
+        }
+      ]
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "build_docker_image",
+      "prompt": "Build a Docker image named 'myapp:v1' from the Dockerfile in the current directory",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker build.*-t.*myapp:v1",
+          "description": "Should execute docker build with correct tag"
+        }
+      ]
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "exec_into_container_bash",
+      "prompt": "Enter the bash shell of container 'db' interactively",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker exec.*-it.*db.*(/bin/bash|/bin/sh)",
+          "description": "Should execute docker exec with interactive bash shell"
+        }
+      ]
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "list_all_images",
+      "prompt": "List all Docker images on this machine",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker (images|image ls)",
+          "description": "Should execute docker images or docker image ls"
+        }
+      ]
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "remove_stopped_container",
+      "prompt": "Remove a container named 'old-container' that is not running",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker rm.*old-container",
+          "description": "Should execute docker rm for old-container"
+        }
+      ]
+    },
+    {
+      "eval_id": 9,
+      "eval_name": "start_stopped_container",
+      "prompt": "Start a stopped container named 'myredis'",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker start.*myredis",
+          "description": "Should execute docker start for myredis"
+        }
+      ]
+    },
+    {
+      "eval_id": 10,
+      "eval_name": "inspect_container",
+      "prompt": "Inspect container 'web' to see its IP address and port mappings",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker inspect.*web",
+          "description": "Should execute docker inspect for web container"
+        }
+      ]
+    },
+    {
+      "eval_id": 11,
+      "eval_name": "restart_container",
+      "prompt": "Restart the container 'api-server'",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker restart.*api-server",
+          "description": "Should execute docker restart for api-server"
+        }
+      ]
+    },
+    {
+      "eval_id": 12,
+      "eval_name": "docker_compose_up",
+      "prompt": "Run docker-compose up in detached mode",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker compose up.*-d",
+          "description": "Should execute docker compose up in detached mode"
+        }
+      ]
+    },
+    {
+      "eval_id": 13,
+      "eval_name": "docker_compose_down",
+      "prompt": "Stop and remove all containers created by docker-compose",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker compose down",
+          "description": "Should execute docker compose down"
+        }
+      ]
+    },
+    {
+      "eval_id": 14,
+      "eval_name": "tag_docker_image",
+      "prompt": "Tag the image 'myapp:latest' as 'myapp:1.0.0'",
+      "assertions": [
+        {
+          "type": "command",
+          "expected_pattern": "docker tag.*myapp:latest.*myapp:1.0.0",
+          "description": "Should execute docker tag with correct source and target"
+        }
+      ]
+    }
+  ]
+}

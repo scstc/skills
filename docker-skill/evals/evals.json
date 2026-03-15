@@ -1,0 +1,95 @@
+{
+  "skill_name": "docker-commands",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me all running Docker containers",
+      "expected_output": "Command 'docker ps' should be executed and show running containers",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Run a new nginx container named 'web-server' in detached mode, mapping port 80 to host port 8080",
+      "expected_output": "Command 'docker run -d --name web-server -p 8080:80 nginx' should be executed successfully",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Pull the latest ubuntu image",
+      "expected_output": "Command 'docker pull ubuntu:latest' should be executed",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "View the logs of container 'my-app' in follow mode",
+      "expected_output": "Command 'docker logs -f my-app' should be executed",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Stop all running containers",
+      "expected_output": "Command to stop all containers should be executed (docker ps -q | xargs docker stop)",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Build a Docker image named 'myapp:v1' from the Dockerfile in the current directory",
+      "expected_output": "Command 'docker build -t myapp:v1 .' should be executed",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Enter the bash shell of container 'db' interactively",
+      "expected_output": "Command 'docker exec -it db /bin/bash' should be executed",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "List all Docker images on this machine",
+      "expected_output": "Command 'docker images' or 'docker image ls' should be executed",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Remove a container named 'old-container' that is not running",
+      "expected_output": "Command 'docker rm old-container' should be executed",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Start a stopped container named 'myredis'",
+      "expected_output": "Command 'docker start myredis' should be executed",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Inspect container 'web' to see its IP address and port mappings",
+      "expected_output": "Command 'docker inspect web' should be executed",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Restart the container 'api-server'",
+      "expected_output": "Command 'docker restart api-server' should be executed",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Run docker-compose up in detached mode",
+      "expected_output": "Command 'docker compose up -d' should be executed",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "Stop and remove all containers created by docker-compose",
+      "expected_output": "Command 'docker compose down' should be executed",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Tag the image 'myapp:latest' as 'myapp:1.0.0'",
+      "expected_output": "Command 'docker tag myapp:latest myapp:1.0.0' should be executed",
+      "files": []
+    }
+  ]
+}
